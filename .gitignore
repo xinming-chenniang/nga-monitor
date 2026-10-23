@@ -1,0 +1,17 @@
+# 抓取产物与运行时状态：**不进仓库**
+# 这些文件里包含论坛其他用户的发言与昵称，公开仓库不携带
+.scrapy/
+output.json
+data/
+nga_sample.html
+
+# 本地凭据
+.env
+settings.json
+*.local.json
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/

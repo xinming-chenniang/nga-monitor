@@ -26,9 +26,11 @@ class NgaMonitorSpider(scrapy.Spider):
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        self.uid = kwargs.get('uid', 'YOUR_NGA_UID')
+        self.uid = (kwargs.get('uid') or os.environ.get('NGA_UID', '')).strip()
+        if not self.uid:
+            raise ValueError('缺少 NGA UID：用 -a uid=<你的UID> 或环境变量 NGA_UID 传入')
         # 支持外部cookie字符串
-        cookie_str = kwargs.get('cookie')
+        cookie_str = kwargs.get('cookie') or os.environ.get('NGA_COOKIE')
         if cookie_str:
             # 解析cookie字符串为字典
             self.cookies = {kv.split('=')[0].strip(): kv.split('=')[1].strip() for kv in cookie_str.split(';') if '=' in kv}

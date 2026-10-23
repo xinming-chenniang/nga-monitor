@@ -38,7 +38,7 @@ class NgaMonitorGUI:
         self.settings = {
             'fid': '7',
             'pages': '5',
-            'uid': 'YOUR_NGA_UID'
+            'uid': os.environ.get('NGA_UID', '')
         }
         self.posts = []
         self.crawler_process = None
@@ -421,7 +421,7 @@ class NgaMonitorGUI:
                 "-a", f"fid={self.settings['fid']}",
                 "-a", f"pages={self.settings['pages']}",
                 "-a", f"uid={self.settings['uid']}",
-                "-a", f"cookie={self.settings.get('cookie','')}",
+                "-a", f"cookie={self.settings.get('cookie') or os.environ.get('NGA_COOKIE', '')}",
                 "-s", f"DOWNLOAD_DELAY={self.settings.get('download_delay', 5)}",
                 "-s", f"CONCURRENT_REQUESTS={self.settings.get('concurrent_requests', 4)}",
                 "-s", f"RETRY_TIMES={self.settings.get('retry_times', 2)}",
@@ -613,7 +613,7 @@ class NgaMonitorGUI:
         ttk.Label(basic_frame, text="用户ID (UID):").grid(row=0, column=0, padx=10, pady=10, sticky=tk.W)
         uid_entry = ttk.Entry(basic_frame, width=30)
         uid_entry.grid(row=0, column=1, padx=10, pady=10)
-        uid_entry.insert(0, self.settings.get('uid', 'YOUR_NGA_UID'))
+        uid_entry.insert(0, self.settings.get('uid') or os.environ.get('NGA_UID', ''))
         
         ttk.Label(basic_frame, text="板块ID (FID):").grid(row=1, column=0, padx=10, pady=10, sticky=tk.W)
         fid_entry = ttk.Entry(basic_frame, width=30)
